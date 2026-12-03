@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Applications</title>
+
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <h2>Bank Loan System</h2>
+
+            <ul>
+                <li><a href="index.html">Dashboard</a></li>
+                <li><a href="allApplications.html" class="active">All Applications</a></li>
+                <li><a href="loanTerms.html">Manage Loan Terms</a></li>
+                <li><a href="payments.html">Payment Details</a></li>
+                <li><a href="#" id="logoutBtn">Logout</a></li>
+            </ul>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <div class="page-header">
+                <h1>All Loan Applications</h1>
+                <p>View and manage customer loan applications.</p>
+            </div>
+
+            <p id="applicationMessage"></p>
+
+
+<!-- CUSTOMER APPLICATION DETAILS -->
+
+<div class="content-card" id="applicationDetails" style="display: none; margin-top: 25px;">
+
+    <h2>Customer & Loan Details</h2>
+
+    <div class="details-grid">
+
+        <div>
+            <strong>Customer Name</strong>
+            <p id="detailName">-</p>
+        </div>
+
+        <div>
+            <strong>Email</strong>
+            <p id="detailEmail">-</p>
+        </div>
+
+        <div>
+            <strong>Phone</strong>
+            <p id="detailPhone">-</p>
+        </div>
+
+        <div>
+            <strong>NIC</strong>
+            <p id="detailNIC">-</p>
+        </div>
+
+        <div>
+            <strong>Loan Type</strong>
+            <p id="detailLoan">-</p>
+        </div>
+
+        <div>
+            <strong>Loan Amount</strong>
+            <p id="detailAmount">-</p>
+        </div>
+
+        <div>
+            <strong>Repayment Period</strong>
+            <p id="detailPeriod">-</p>
+        </div>
+
+        <div>
+            <strong>Monthly Income</strong>
+            <p id="detailIncome">-</p>
+        </div>
+
+        <div>
+            <strong>Employment Type</strong>
+            <p id="detailEmployment">-</p>
+        </div>
+
+        <div>
+            <strong>Employer</strong>
+            <p id="detailEmployer">-</p>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <h3>Review Application</h3>
+
+    <label for="reviewNote">Review Note</label>
+
+    <textarea id="reviewNote" rows="4"
+        placeholder="Enter review note..."></textarea>
+
+    <div class="review-buttons">
+
+        <button type="button" id="approveBtn">
+            Approve Loan
+        </button>
+
+        <button type="button" id="rejectBtn">
+            Reject Loan
+        </button>
+
+    </div>
+
+    <p id="reviewMessage"></p>
+
+</div>
+
+
+            <!-- APPLICATION TABLE -->
+
+            <div class="content-card">
+
+                <h2>Loan Applications</h2>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Customer</th>
+                                <th>Loan Type</th>
+                                <th>Amount</th>
+                                <th>Period</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="applicationTable">
+
+                            <tr>
+                                <td colspan="7">Loading applications...</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../JS/supabase.js"></script>
+    <script src="../JS/employee.js"></script>
+
+</body>
+</html>

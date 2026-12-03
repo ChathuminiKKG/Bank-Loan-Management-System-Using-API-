@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Dashboard</title>
+
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <h2>Bank Loan System</h2>
+
+            <ul>
+                <li>
+                    <a href="index.html" class="active">Dashboard</a>
+                </li>
+
+                <li>
+                    <a href="allApplications.html">All Applications</a>
+                </li>
+
+                <li>
+                    <a href="loanTerms.html">Manage Loan Terms</a>
+                </li>
+
+                <li>
+                    <a href="payments.html">Payment Details</a>
+                </li>
+
+                <li>
+                    <a href="#" id="logoutBtn">Logout</a>
+                </li>
+            </ul>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <div class="page-header">
+
+                <div>
+                    <h1>Employee Dashboard</h1>
+                    <p>Welcome back, <span id="employeeName">Employee</span>!</p>
+                </div>
+
+            </div>
+
+
+            <!-- MESSAGE -->
+
+            <p id="employeeMessage"></p>
+
+
+            <!-- STATISTICS -->
+
+            <div class="dashboard-cards">
+
+                <div class="stat-card">
+                    <h3>Total Applications</h3>
+                    <h2 id="totalApplications">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Pending Applications</h3>
+                    <h2 id="pendingApplications">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Approved Loans</h3>
+                    <h2 id="approvedApplications">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Rejected Loans</h3>
+                    <h2 id="rejectedApplications">0</h2>
+                </div>
+
+            </div>
+
+
+            <!-- QUICK ACTIONS -->
+
+            <div class="content-card">
+
+                <h2>Quick Actions</h2>
+
+                <div class="quick-actions">
+
+                    <a href="allApplications.html" class="action-card">
+                        <h3>All Applications</h3>
+                        <p>View and review customer loan applications.</p>
+                    </a>
+
+                    <a href="loanTerms.html" class="action-card">
+                        <h3>Manage Loan Terms</h3>
+                        <p>Create, update and delete loan terms.</p>
+                    </a>
+
+                    <a href="payments.html" class="action-card">
+                        <h3>Payment Details</h3>
+                        <p>View customer loan payment details.</p>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../JS/supabase.js"></script>
+    <script src="../JS/employee.js"></script>
+
+</body>
+</html>

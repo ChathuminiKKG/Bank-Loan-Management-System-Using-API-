@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard</title>
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+
+        <h2>Bank Loan</h2>
+        <p class="side-title">CUSTOMER PORTAL</p>
+
+        <nav>
+            <a href="index.html" class="active">Dashboard</a>
+            <a href="profile.html">My Profile</a>
+            <a href="loanTerms.html">Loan Terms</a>
+            <a href="applyLoan.html">Apply for Loan</a>
+            <a href="loanStatus.html">Loan Status</a>
+            <a href="payments.html">My Payments</a>
+        </nav>
+
+        <button id="logoutBtn" class="logout-btn">Logout</button>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Customer Dashboard</h2>
+                <p>Welcome to your banking portal</p>
+            </div>
+
+            <div class="user-info">
+                <span id="customerName">Customer</span>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <h2>Welcome, <span id="welcomeName">Customer</span>!</h2>
+            <p>Manage your loans and payments easily.</p>
+        </section>
+
+        <section class="dashboard-cards">
+
+            <div class="dash-card">
+                <h3>Total Applications</h3>
+                <h1>—</h1>
+                <p>Loan applications</p>
+            </div>
+
+            <div class="dash-card">
+                <h3>Pending Loans</h3>
+                <h1>—</h1>
+                <p>Waiting for review</p>
+            </div>
+
+            <div class="dash-card">
+                <h3>Approved Loans</h3>
+                <h1>—</h1>
+                <p>Approved applications</p>
+            </div>
+
+            <div class="dash-card">
+                <h3>Total Payments</h3>
+                <h1>—</h1>
+                <p>Payment records</p>
+            </div>
+
+        </section>
+
+        <section class="quick-section">
+
+            <h2>Quick Actions</h2>
+
+            <div class="quick-cards">
+
+                <a href="applyLoan.html" class="quick-card">
+                    <span>＋</span>
+                    <h3>Apply for Loan</h3>
+                    <p>Submit a new loan application</p>
+                </a>
+
+                <a href="loanTerms.html" class="quick-card">
+                    <span>▤</span>
+                    <h3>View Loan Terms</h3>
+                    <p>Check loan types and conditions</p>
+                </a>
+
+                <a href="loanStatus.html" class="quick-card">
+                    <span>◷</span>
+                    <h3>Check Loan Status</h3>
+                    <p>View your application progress</p>
+                </a>
+
+                <a href="payments.html" class="quick-card">
+                    <span>₨</span>
+                    <h3>My Payments</h3>
+                    <p>View your payment details</p>
+                </a>
+
+            </div>
+
+        </section>
+
+        <p id="dashboardMessage"></p>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../JS/supabase.js"></script>
+<script src="../JS/customer.js"></script>
+
+</body>
+</html>

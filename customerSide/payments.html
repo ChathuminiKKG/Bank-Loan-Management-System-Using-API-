@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Payments</title>
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>Loan System</h2>
+        <p class="side-title">Customer Panel</p>
+
+        <nav>
+            <a href="index.html">Dashboard</a>
+            <a href="profile.html">My Profile</a>
+            <a href="loanTerms.html">Loan Terms</a>
+            <a href="applyLoan.html">Apply for Loan</a>
+            <a href="loanStatus.html">Loan Status</a>
+            <a href="payments.html" class="active">My Payments</a>
+        </nav>
+
+        <a href="#" class="logout-btn" id="logoutBtn">Logout</a>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="topbar">
+            <div>
+                <h2>My Payments</h2>
+                <p>View your loan payment information</p>
+            </div>
+        </div>
+
+
+<!-- UPLOAD PAYMENT SLIP -->
+
+<div class="content-card">
+
+    <h2>Upload Payment Slip</h2>
+
+    <form id="paymentForm">
+
+        <label for="applicationId">Select Approved Loan</label>
+        <select id="applicationId" required>
+            <option value="">Loading approved loans...</option>
+        </select>
+
+        <label for="paymentAmount">Payment Amount (Rs.)</label>
+        <input
+            type="number"
+            id="paymentAmount"
+            min="0.01"
+            step="0.01"
+            required
+        >
+
+        <label for="paymentDate">Payment Date</label>
+        <input
+            type="date"
+            id="paymentDate"
+            required
+        >
+
+        <label for="paymentMethod">Payment Method</label>
+        <select id="paymentMethod" required>
+            <option value="">Select Payment Method</option>
+            <option value="Bank Transfer">Bank Transfer</option>
+            <option value="Cash Deposit">Cash Deposit</option>
+            <option value="Online Banking">Online Banking</option>
+        </select>
+
+        <label for="paymentSlip">Upload Payment Slip</label>
+        <input
+            type="file"
+            id="paymentSlip"
+            accept=".jpg,.jpeg,.png,.pdf"
+            required
+        >
+
+        <p id="paymentFormMessage"></p>
+
+        <button type="submit" id="uploadPaymentBtn">
+            Submit Payment
+        </button>
+
+    </form>
+
+</div>
+
+
+        <div id="paymentSummary" class="payment-summary">
+            <p>Loading payment details...</p>
+        </div>
+
+        <div class="payment-history">
+
+            <h2>Payment History</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Loan</th>
+                            <th>Payment Date</th>
+                            <th>Amount</th>
+                            <th>Method</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="paymentTable">
+                        <tr>
+                            <td colspan="5">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <p id="paymentMessage"></p>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../JS/supabase.js"></script>
+<script src="../JS/customer.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register - Bank Loan System</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Create Account</h2>
+    <p>Register to Bank Loan Management System</p>
+
+    <form id="registerForm">
+
+        <label>Full Name</label>
+        <input type="text" id="fullName" required>
+
+        <label>Select Role</label>
+        <select id="role" required>
+            <option value="">Select Role</option>
+            <option value="Customer">Customer</option>
+            <option value="Bank Employee">Bank Employee</option>
+        </select>
+
+        <label>Email</label>
+        <input type="email" id="email" required>
+
+        <label>Password</label>
+        <input type="password" id="password" required>
+
+        <label>Confirm Password</label>
+        <input type="password" id="confirmPassword" required>
+
+        <button type="submit">Register</button>
+
+        <p id="message"></p>
+
+    </form>
+
+    <p>Already have an account? 
+        <a href="login.html">Login</a>
+    </p>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="JS/supabase.js"></script>
+<script src="JS/auth.js"></script>
+
+</body>
+</html>

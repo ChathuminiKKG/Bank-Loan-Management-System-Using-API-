@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Details</title>
+
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <h2>Bank Loan System</h2>
+
+            <ul>
+                <li><a href="index.html">Dashboard</a></li>
+                <li><a href="allApplications.html">All Applications</a></li>
+                <li><a href="loanTerms.html">Manage Loan Terms</a></li>
+                <li><a href="payments.html" class="active">Payment Details</a></li>
+                <li><a href="#" id="logoutBtn">Logout</a></li>
+            </ul>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <div class="page-header">
+                <h1>Payment Details</h1>
+                <p>View customer loan payment details.</p>
+            </div>
+
+            <p id="paymentMessage"></p>
+
+            <!-- PAYMENT SUMMARY -->
+            <div class="dashboard-cards">
+
+                <div class="dashboard-card">
+                    <h3>Total Payments</h3>
+                    <p id="totalPayments">0</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Total Payment Amount</h3>
+                    <p id="totalPaymentAmount">Rs. 0.00</p>
+                </div>
+
+            </div>
+
+            <!-- PAYMENT TABLE -->
+            <div class="content-card">
+
+                <h2>All Customer Payments</h2>
+
+                <div class="table-container">
+
+                    <table>
+
+                        
+<thead>
+    <tr>
+        <th>Payment ID</th>
+        <th>Customer</th>
+        <th>Loan Type</th>
+        <th>Loan Amount</th>
+        <th>Payment Amount</th>
+        <th>Payment Date</th>
+        <th>Payment Method</th>
+        <th>Payment Slip</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+</thead>
+
+<tbody id="paymentTable">
+    <tr>
+        <td colspan="10">Loading payments...</td>
+    </tr>
+</tbody>
+
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../JS/supabase.js"></script>
+    <script src="../JS/employee.js"></script>
+
+</body>
+</html>

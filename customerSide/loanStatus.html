@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Status</title>
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>Loan System</h2>
+        <p class="side-title">Customer Panel</p>
+
+        <nav>
+            <a href="index.html">Dashboard</a>
+            <a href="profile.html">My Profile</a>
+            <a href="loanTerms.html">Loan Terms</a>
+            <a href="applyLoan.html">Apply for Loan</a>
+            <a href="loanStatus.html" class="active">Loan Status</a>
+            <a href="payments.html">My Payments</a>
+        </nav>
+
+        <a href="#" class="logout-btn" id="logoutBtn">Logout</a>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="topbar">
+            <div>
+                <h2>Loan Status</h2>
+                <p>Check your loan application progress</p>
+            </div>
+        </div>
+
+        <div class="status-container" id="statusContainer">
+            <p>Loading applications...</p>
+        </div>
+
+        <p id="statusMessage"></p>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../JS/supabase.js"></script>
+<script src="../JS/customer.js"></script>
+
+</body>
+</html>

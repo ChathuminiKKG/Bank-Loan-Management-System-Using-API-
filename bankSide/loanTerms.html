@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Loan Terms</title>
+
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <h2>Bank Loan System</h2>
+
+            <ul>
+                <li><a href="index.html">Dashboard</a></li>
+                <li><a href="allApplications.html">All Applications</a></li>
+                <li><a href="loanTerms.html" class="active">Manage Loan Terms</a></li>
+                <li><a href="payments.html">Payment Details</a></li>
+                <li><a href="#" id="logoutBtn">Logout</a></li>
+            </ul>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <div class="page-header">
+                <h1>Manage Loan Terms</h1>
+                <p>Create, update and delete loan types.</p>
+            </div>
+
+            <p id="loanMessage"></p>
+
+            <!-- ADD LOAN FORM -->
+            <div class="content-card">
+
+                <h2 id="formTitle">Add New Loan</h2>
+
+                <form id="loanForm">
+
+                    <input type="hidden" id="loanId">
+
+                    <label>Loan Name</label>
+                    <input type="text" id="loanName" required>
+
+                    <label>Description</label>
+                    <textarea id="loanDescription" rows="3"></textarea>
+
+                    <label>Interest Rate (%)</label>
+                    <input type="number" id="interestRate" step="0.01" min="0" required>
+
+                    <label>Minimum Amount</label>
+                    <input type="number" id="minAmount" min="0" required>
+
+                    <label>Maximum Amount</label>
+                    <input type="number" id="maxAmount" min="0" required>
+
+                    <label>Repayment Period (Months)</label>
+                    <input type="number" id="repaymentPeriod" min="1" required>
+
+                    <label>Eligibility</label>
+                    <textarea id="eligibility" rows="3"></textarea>
+
+                    <button type="submit" id="saveLoanBtn">
+                        Add Loan
+                    </button>
+
+                    <button type="button" id="cancelEditBtn" style="display:none;">
+                        Cancel
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- LOAN TABLE -->
+            <div class="content-card">
+
+                <h2>Existing Loan Types</h2>
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Loan Name</th>
+                                <th>Interest Rate</th>
+                                <th>Min Amount</th>
+                                <th>Max Amount</th>
+                                <th>Period</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="loanTable">
+                            <tr>
+                                <td colspan="7">Loading loan types...</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../JS/supabase.js"></script>
+    <script src="../JS/employee.js"></script>
+
+</body>
+</html>
