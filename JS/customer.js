@@ -1,4 +1,6 @@
 
+// LOAD CUSTOMER DASHBOARD
+
 async function loadDashboard() {
 
     const message = document.getElementById("dashboardMessage");
@@ -23,6 +25,7 @@ async function loadDashboard() {
 
     if (error || !customer) {
         message.textContent = "Customer profile not found!";
+        console.log(error);
         return;
     }
 
@@ -34,27 +37,92 @@ async function loadDashboard() {
     }
 
     // DISPLAY CUSTOMER NAME
-    document.getElementById("customerName").textContent =
-        customer.full_name;
+    const customerName = document.getElementById("customerName");
+
+if (customerName) {
+    customerName.textContent = customer.full_name;
+}
 
     document.getElementById("welcomeName").textContent =
         customer.full_name;
 
-}
+    // GET TOTAL APPLICATIONS
+    const totalResult = await supabaseClient
+        .from("loan_applications")
+        .select("id", { count: "exact", head: true })
+        .eq("user_id", currentUser.id);
 
-// LOGOUT
-document.getElementById("logoutBtn").addEventListener("click", async function() {
+    // GET PENDING APPLICATIONS
+    const pendingResult = await supabaseClient
+        .from("loan_applications")
+        .select("id", { count: "exact", head: true })
+        .eq("user_id", currentUser.id)
+        .eq("application_status", "Pending");
 
-    const { error } = await supabaseClient.auth.signOut();
+    // GET APPROVED APPLICATIONS
+    const approvedResult = await supabaseClient
+        .from("loan_applications")
+        .select("id", { count: "exact", head: true })
+        .eq("user_id", currentUser.id)
+        .eq("application_status", "Approved");
 
-    if (error) {
-        alert(error.message);
+    // GET TOTAL PAYMENTS
+    const paymentResult = await supabaseClient
+        .from("loan_payments")
+        .select("id", { count: "exact", head: true })
+        .eq("user_id", currentUser.id);
+
+    // CHECK ERRORS
+    const results = [
+        totalResult,
+        pendingResult,
+        approvedResult,
+        paymentResult
+    ];
+
+    const failedResult = results.find(result => result.error);
+
+    if (failedResult) {
+        message.textContent = "Unable to load dashboard details.";
+        console.log(failedResult.error);
         return;
     }
 
-    window.location.href = "../login.html";
+    // DISPLAY DASHBOARD DETAILS
+    document.getElementById("totalApplications").textContent =
+        totalResult.count ?? 0;
 
-});
+    document.getElementById("pendingLoans").textContent =
+        pendingResult.count ?? 0;
+
+    document.getElementById("approvedLoans").textContent =
+        approvedResult.count ?? 0;
+
+    document.getElementById("totalPayments").textContent =
+        paymentResult.count ?? 0;
+
+}
+
+// LOGOUT
+
+const logoutBtn = document.getElementById("logoutBtn");
+
+if (logoutBtn) {
+
+    logoutBtn.addEventListener("click", async function() {
+
+        const { error } = await supabaseClient.auth.signOut();
+
+        if (error) {
+            alert(error.message);
+            return;
+        }
+
+        window.location.href = "../login.html";
+
+    });
+
+}
 
 // LOAD DASHBOARD
 loadDashboard();
@@ -597,9 +665,7 @@ if (document.getElementById("paymentSummary")) {
 }
 
 
-// ==================================
 // CUSTOMER PAYMENT SLIP UPLOAD
-// ==================================
 
 const paymentForm = document.getElementById("paymentForm");
 
